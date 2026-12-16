@@ -24,6 +24,9 @@
        --amber-dot: #D69E2E;
        --amber-text: #8A5A12;
        --light-amber-tint: #FBEFD9;
+       --green-dot: #3E8E5E;
+       --green-text: #2B6845;
+       --light-green-tint: #DDEFE3;
        --paper: #FBFCFD;
        --divider: #E8ECEF;
        --border-soft: rgba(29, 42, 43, 0.2);
@@ -305,16 +308,167 @@ nav a {
 }
 
 /*
-* ==== WHAT: the box holding all 3 project cards ====
-* ==== DOES: makes a grid that fits as many 260px+ columns as the screen allows,
-*       so it goes 3 → 2 → 1 columns by itself, with 20px between cards ====
+* ==== WHAT: the heading row ("Built & building" + the arrow buttons) ====
+* ==== DOES: heading on the left, arrows on the right, lined up at the bottom ====
+*/
+
+.projects-heading {
+
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-end;
+   gap: 16px;
+   margin-bottom: 24px;
+}
+
+/*
+* ==== WHAT: the heading inside that row ====
+* ==== DOES: the row handles the gap below now, so the heading drops its own ====
+*/
+
+.projects-heading h2 {
+
+   margin-bottom: 0;
+}
+
+/*
+* ==== WHAT: the box holding the two arrow buttons ====
+* ==== DOES: puts them side by side. script.js hides it when every card already fits ====
+*/
+
+.scroll-buttons {
+
+   display: flex;
+   gap: 10px;
+   flex-shrink: 0;
+}
+
+.scroll-buttons[hidden] {
+
+   display: none;
+}
+
+/*
+* ==== WHAT: the ← and → buttons ====
+* ==== DOES: small square paper buttons with the same dark border and hard shadow
+*       as the project cards, big enough to tap easily (44px) ====
+*/
+
+.scroll-button {
+
+   width: 44px;
+   height: 44px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background-color: var(--paper);
+   color: var(--main-text);
+   border: 1px solid var(--main-text);
+   border-radius: 3px;
+   box-shadow: 3px 3px 0 rgba(29, 42, 43, 0.85);
+   font-size: 20px;
+   cursor: pointer;
+   transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+/*
+* ==== WHAT: an arrow button when hovered or tabbed to ====
+* ==== DOES: light teal fill so it reacts like the other buttons ====
+*/
+
+.scroll-button:hover,
+.scroll-button:focus-visible {
+
+   background-color: var(--light-teal-tint);
+}
+
+/*
+* ==== WHAT: an arrow button while it's being pressed ====
+* ==== DOES: pushes it into its shadow so it feels like a real button ====
+*/
+
+.scroll-button:active {
+
+   transform: translate(2px, 2px);
+   box-shadow: 1px 1px 0 rgba(29, 42, 43, 0.85);
+}
+
+/*
+* ==== WHAT: an arrow button at the end of the row (nothing more to scroll to) ====
+* ==== DOES: fades it out and flattens it so it looks unclickable ====
+*/
+
+.scroll-button:disabled {
+
+   opacity: 0.35;
+   box-shadow: none;
+   cursor: default;
+}
+
+/*
+* ==== WHAT: the row holding all the project cards ====
+* ==== DOES: one long row that scrolls sideways instead of wrapping.
+*       snap makes it stop neatly on a card. the padding leaves room for the
+*       cards' hard shadow (otherwise it gets cut off) and the negative margin
+*       cancels it out so the cards still line up with the heading ====
 */
 
 .project-cards {
 
-   display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+   display: flex;
    gap: 20px;
+   overflow-x: auto;
+   scroll-snap-type: x mandatory;
+   scroll-padding-left: 4px;
+   padding: 4px 10px 14px 4px;
+   margin: -4px -10px -14px -4px;
+   scrollbar-width: none;
+}
+
+/*
+* ==== WHAT: the scrollbar in Chrome/Safari ====
+* ==== DOES: hides it, the arrows and swiping do the scrolling ====
+*/
+
+.project-cards::-webkit-scrollbar {
+
+   display: none;
+}
+
+/*
+* ==== WHAT: the row when someone tabs to it ====
+* ==== DOES: teal ring so keyboard users know the arrow keys will scroll it ====
+*/
+
+.project-cards:focus-visible {
+
+   outline: 2px solid var(--teal);
+   outline-offset: 2px;
+}
+
+/*
+* ==== WHAT: each card inside the row ====
+* ==== DOES: keeps every card exactly the size it was before (3 across on a laptop),
+*       and makes each one a snap point ====
+*/
+
+.project-cards .project-card {
+
+   flex: 0 0 calc((100% - 40px) / 3);
+   scroll-snap-align: start;
+}
+
+/*
+* ==== WHAT: the cards on tablet-sized screens ====
+* ==== DOES: 2 across instead of 3, same as the old grid did ====
+*/
+
+@media (max-width: 900px) {
+
+   .project-cards .project-card {
+
+      flex-basis: calc((100% - 20px) / 2);
+   }
 }
 
 /*
@@ -420,6 +574,27 @@ nav a {
    
    background-color: var(--amber-dot);
    box-shadow: 0 0 0 3px var(--light-amber-tint);
+}
+
+/*
+* ==== WHAT: the whole "Live" / "Complete" status row (finished projects) ====
+* ==== DOES: turns the word green to match its dot ====
+*/
+
+.live {
+
+   color: var(--green-text);
+}
+
+/*
+* ==== WHAT: the dot on a "Live" / "Complete" card ====
+* ==== DOES: green dot with a light green ring around it ====
+*/
+
+.live .dot {
+
+   background-color: var(--green-dot);
+   box-shadow: 0 0 0 3px var(--light-green-tint);
 }
 
 /*
@@ -918,6 +1093,17 @@ nav a {
    }
 
    /*
+   * ==== WHAT: the project cards on mobile ====
+   * ==== DOES: one card at a time, with the edge of the next one peeking in
+   *       so it's obvious the row swipes sideways ====
+   */
+
+   .project-cards .project-card {
+
+      flex-basis: 85%;
+   }
+
+   /*
    * ==== WHAT: the about section on mobile ====
    * ==== DOES: smaller gap below the card (still shows the peaks, less scrolling),
    *       less padding inside the card so the text has room, smaller heading ====
@@ -1043,7 +1229,8 @@ nav a:focus-visible,
    background-color: rgba(241, 244, 247, 0.1);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
    outline: 2px solid var(--teal);
    outline-offset: 3px;
 }
@@ -1061,6 +1248,16 @@ a:focus-visible {
 */
 
 @media (prefers-reduced-motion: no-preference) {
+
+   /*
+   * ==== WHAT: the project row ====
+   * ==== DOES: makes the arrow buttons glide instead of jump ====
+   */
+
+   .project-cards {
+
+      scroll-behavior: smooth;
+   }
 
    @supports (animation-timeline: view()) {
 

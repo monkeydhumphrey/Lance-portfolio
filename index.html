@@ -19,6 +19,7 @@
      <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;500;600&display=swap"
           rel="stylesheet">
      <link rel="stylesheet" href="style.css">
+     <script src="script.js" defer></script>
 
 </head>
 
@@ -59,37 +60,61 @@
 
           <section id="projects" class="projects">
                <div class="container">
-                    <h2>Built <span class="amp">&</span> building</h2>
+                    <div class="projects-heading">
+                         <h2>Built <span class="amp">&</span> building</h2>
 
-                    <div class="project-cards">
+                         <!-- the arrow buttons that scroll the project row sideways (script.js) -->
+                         <div class="scroll-buttons">
+                              <button type="button" class="scroll-button" data-direction="-1"
+                                   aria-controls="project-cards" aria-label="Previous projects">
+                                   <span aria-hidden="true">&larr;</span>
+                              </button>
+                              <button type="button" class="scroll-button" data-direction="1"
+                                   aria-controls="project-cards" aria-label="Next projects">
+                                   <span aria-hidden="true">&rarr;</span>
+                              </button>
+                         </div>
+                    </div>
+
+                    <!-- tabindex="0" lets keyboard users focus the row and scroll it with the arrow keys -->
+                    <div class="project-cards" id="project-cards" role="region" aria-label="Projects"
+                         tabindex="0">
 
                          <article class="project-card">
-
-                              <div class="status in-progress">
+                              <div class="status live">
                                    <span class="dot" aria-hidden="true"></span>
-                                   <span>In progress</span>
+                                   <span>Live</span>
                               </div>
                               <h3>This website</h3>
                               <p>Hand-coded HTML and CSS, with a mobile layout and accessibility polish.</p>
                               <p class="tech-stack">HTML · CSS · JavaScript</p>
                               <div class="card-links">
                                    <a href="https://github.com/monkeydhumphrey/Lance-portfolio" class="card-link"
-                                        target="_blank" rel="noopener" aria-label="View code for this website">View code
+                                        target="_blank" rel="noopener"
+                                        aria-label="View code for this website (opens in new tab)">View code
                                         <span aria-hidden="true">↗</span></a>
                               </div>
                          </article>
 
                          <article class="project-card">
-
-                              <div class="status planned">
+                              <div class="status live">
                                    <span class="dot" aria-hidden="true"></span>
-                                   <span>Planned</span>
+                                   <span>Complete</span>
                               </div>
-                              <h3>Baskemtball (Fantasy League Ledger)</h3>
-                              <p>A stats and standing tracker for NBA fantasy basketball.</p>
+                              <h3>Board Game Social &amp; Venue Tracker</h3>
+                              <p>Find board games, set up game nights with friends or strangers, and see which
+                                   local venues host them. Built solo, front to back, on a MySQL database of
+                                   1,800+ games and venues.</p>
                               <p class="tech-stack">PHP · MySQL · JavaScript</p>
                               <div class="card-links">
-                                   <span class="card-link disabled">Coming soon</span>
+                                   <a href="https://github.com/monkeydhumphrey/Board-Game-Social-Venue-Tracker"
+                                        class="card-link" target="_blank" rel="noopener"
+                                        aria-label="View code for Board Game Social (opens in new tab)">View code
+                                        <span aria-hidden="true">↗</span></a>
+                                   <!-- TODO: once it's hosted online, uncomment this and put the real link in
+                                   <a href="#" class="card-link" target="_blank" rel="noopener"
+                                        aria-label="Live demo of Board Game Social (opens in new tab)">Live demo
+                                        <span aria-hidden="true">↗</span></a> -->
                               </div>
                          </article>
 
@@ -98,17 +123,25 @@
                                    <span class="dot" aria-hidden="true"></span>
                                    <span>In progress</span>
                               </div>
-                              <h3>Board Game Social & Venue Tracker</h3>
-                              <p>A web application for board game enthusiasts to connect with others and find local
-                                   venues.</p>
-                              <p class="tech-stack">PHP · JavaScript · MySQL</p>
+                              <h3>Spliced</h3>
+                              <p>Enter a Steam profile to see your lifetime gaming stats, then splice in a
+                                   Letterboxd account to see how the way you play lines up with the way you watch.</p>
+                              <p class="tech-stack">React · Python (FastAPI) · PostgreSQL</p>
                               <div class="card-links">
                                    <span class="card-link disabled">Coming soon</span>
-                                   <!-- <a href="#" class="card-link" target="_blank" rel="noopener"
-                                        aria-label="View code for this project">View code <span
-                                             aria-hidden="true">↗</span></a>
-                                   <a href="#" class="card-link" target="_blank" rel="noopener"
-                                        aria-label="View live demo">Live demo <span aria-hidden="true">↗</span></a> -->
+                              </div>
+                         </article>
+
+                         <article class="project-card">
+                              <div class="status planned">
+                                   <span class="dot" aria-hidden="true"></span>
+                                   <span>In development</span>
+                              </div>
+                              <h3>Baskemtball (Fantasy League Ledger)</h3>
+                              <p>A stats and standings tracker for my NBA fantasy basketball league.</p>
+                              <p class="tech-stack">PHP · MySQL · JavaScript</p>
+                              <div class="card-links">
+                                   <span class="card-link disabled">Coming soon</span>
                               </div>
                          </article>
 
